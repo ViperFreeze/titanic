@@ -1,4 +1,3 @@
-"""Tests des métriques d'évaluation du modèle."""
 
 import pandas as pd
 
@@ -10,15 +9,15 @@ from src.model_evaluation import (
 
 
 class DummyClassifier:
-    """Classifieur déterministe utilisé pour tester evaluate_model."""
+    """Petit modèle utilisé pour les tests."""
 
     def predict(self, features):
-        """Retourne des prédictions connues à l'avance."""
+        """Renvoie des prédictions fixes."""
         return [1, 0, 1, 0]
 
 
 def test_compute_accuracy():
-    """Calcule correctement la proportion de prédictions exactes."""
+    """Vérifie le calcul de l'accuracy."""
     y_true = pd.Series([1, 0, 1, 1])
     y_pred = pd.Series([1, 0, 0, 1])
 
@@ -26,7 +25,7 @@ def test_compute_accuracy():
 
 
 def test_compute_confusion_matrix():
-    """Construit la matrice avec les classes 0 et 1."""
+    """Vérifie le calcul de la matrice de confusion."""
     y_true = pd.Series([0, 0, 1, 1])
     y_pred = pd.Series([0, 1, 1, 1])
 
@@ -34,7 +33,7 @@ def test_compute_confusion_matrix():
 
 
 def test_evaluate_model_returns_expected_metrics():
-    """Vérifie le résultat global de l'évaluation."""
+    """Vérifie les résultats obtenus après l'évaluation du modèle."""
     features = pd.DataFrame({"feature": [10, 20, 30, 40]})
     target = pd.Series([1, 0, 0, 0])
 
