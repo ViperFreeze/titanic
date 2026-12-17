@@ -209,4 +209,4 @@ Dernière vérification sur `main` — 13 tests réussis avec `uv run pytest -v`
 | Sony | Étape 5 | Pipeline CI/CD GitHub Actions et publication sur GitHub Pages |
 | Commun | Étapes 6 et 7 | Slides et démo de la soutenance |
 
-**Rôles** : Code Master : *à compléter* · Data Master : *à compléter*
+**Rôles** : Code Master : Enzo · Data Master : Axel
