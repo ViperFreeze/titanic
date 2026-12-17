@@ -161,9 +161,10 @@ Les tests unitaires sont organisés dans trois fichiers
 
 Pour exécuter les tests
 
-```bash
+```bash```
 uv run python -m pytest -v
-## Membres
+
+### Membres
 
 | Membre | Partie |
 |---|---|
