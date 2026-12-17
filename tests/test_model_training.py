@@ -10,6 +10,7 @@ from src.model_training import (
     train_model,
 )
 
+
 def sample_features_and_target():
     """Prépare des données pour tester le modèle."""
     features = pd.DataFrame(
@@ -24,6 +25,7 @@ def sample_features_and_target():
     target = pd.Series([1, 0, 0, 1, 0, 0, 1, 0, 0, 1], name="Survived")
     return features, target
 
+
 def test_split_data_preserves_all_rows():
     """Vérifie que toutes les données sont conservées après le découpage."""
     features, target = sample_features_and_target()
@@ -34,6 +36,7 @@ def test_split_data_preserves_all_rows():
     assert len(y_train) + len(y_valid) == len(target)
     assert len(X_train) == len(y_train)
     assert len(X_valid) == len(y_valid)
+
 
 def test_train_model_returns_fitted_random_forest():
     """Vérifie que le modèle est bien entraîné."""
@@ -46,12 +49,13 @@ def test_train_model_returns_fitted_random_forest():
     assert len(predictions) == len(target)
     assert set(predictions).issubset({0, 1})
 
+
 def test_save_and_load_model(tmp_path):
     """Vérifie que le modèle peut être sauvegardé puis rechargé."""
     features, target = sample_features_and_target()
     model = train_model(features, target)
     model_path = tmp_path / "models" / "test_model.joblib"
-    
+
     save_model(model, model_path)
     loaded_model = load_model(model_path)
 

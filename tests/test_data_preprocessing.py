@@ -10,6 +10,7 @@ from src.data_preprocessing import (
     preprocess,
 )
 
+
 @pytest.fixture
 def sample_data():
     """Création d'un petit jeu de données pour les tests."""
@@ -23,17 +24,20 @@ def sample_data():
         }
     )
 
+
 def test_count_missing_values(sample_data):
     """Vérifie le nombre de valeurs manquantes."""
     result = count_missing_values(sample_data, ["Pclass", "Sex"])
 
     assert result == {"Pclass": 1, "Sex": 1}
 
+
 def test_fill_missing_values_removes_missing_values(sample_data):
     """Vérifie que les valeurs manquantes sont bien remplacées."""
     result = fill_missing_values(sample_data, ["Pclass", "Sex"])
 
     assert result[["Pclass", "Sex"]].isna().sum().sum() == 0
+
 
 def test_fill_missing_values_does_not_modify_original(sample_data):
     """Vérifie que les données de départ ne sont pas modifiées."""
@@ -42,6 +46,7 @@ def test_fill_missing_values_does_not_modify_original(sample_data):
     fill_missing_values(sample_data, ["Pclass", "Sex"])
 
     pd.testing.assert_frame_equal(sample_data, original)
+
 
 def test_encode_features_creates_indicator_columns(sample_data):
     """Vérifie que la colonne Sex est bien encodée."""
@@ -63,12 +68,14 @@ def test_preprocess_returns_expected_shapes_and_columns(sample_data):
     assert "Sex_male" in features.columns
     assert summary["n_rows"] == len(sample_data)
 
+
 def test_preprocess_has_no_missing_values_in_features(sample_data):
     """Vérifie qu'il ne reste aucune valeur manquante."""
     features, target, _ = preprocess(sample_data)
 
     assert features.isna().sum().sum() == 0
     assert target.isna().sum() == 0
+
 
 def test_preprocess_summary_reports_missing_values(sample_data):
     """Vérifie que le résumé indique les valeurs manquantes de départ."""
