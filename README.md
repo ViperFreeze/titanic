@@ -147,12 +147,22 @@ Les tâches sont suivies dans le **Kanban** (onglet *Projects*) et les **issues*
 | Étape | Contenu | Statut |
 |---|---|---|
 | 1 | Structure du projet, modules, `main.py`, rapport HTML | ✅ Terminée (PR #1) |
-| 2 | Tests pytest | ⬜ À faire |
+| 2 | Tests pytest | ✅ Terminée (13 tests réussis) |
 | 3-4 | Documentation, Kanban | ⬜ À faire |
 | 5 | CI/CD GitHub Actions, déploiement sur GitHub Pages avec approbation | ⬜ À faire |
 
----
+### Tests
 
+Les tests unitaires sont organisés dans trois fichiers
+
+- `tests/test_data_preprocessing.py` — 7 tests
+- `tests/test_model_evaluation.py` — 3 tests
+- `tests/test_model_training.py` — 3 tests
+
+Pour exécuter les tests
+
+```bash
+uv run python -m pytest -v
 ## Membres
 
 | Membre | Partie |
