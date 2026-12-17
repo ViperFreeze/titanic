@@ -1,3 +1,5 @@
+"""Tests du module d'évaluation du modèle."""
+
 import pandas as pd
 
 from src.model_evaluation import (

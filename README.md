@@ -6,6 +6,21 @@ On part du notebook Kaggle **« Titanic Tutorial »** (un Random Forest sur 4 va
 
 Soutenance : **12 janvier 2027**.
 
+## Objectifs du projet
+
+- **Refactoriser** le notebook en modules Python réutilisables, lancés depuis un point d'entrée unique (`main.py`).
+- **Appliquer les bonnes pratiques de code** : PEP 8 vérifiée avec Ruff, annotations de type, docstrings, tests pytest et environnement reproductible avec uv.
+- **Travailler en équipe avec Git et GitHub** : branches `feature/...`, pull requests relues et tableau Kanban GitHub Projects.
+- **Automatiser** avec une pipeline CI/CD GitHub Actions qui vérifie le code puis publie un rapport du modèle sur GitHub Pages après approbation.
+
+## Rapport du modèle
+
+Le rapport est publié sur GitHub Pages à chaque mise à jour validée de `main` :
+
+👉 **https://viperfreeze.github.io/titanic/**
+
+Il présente l'accuracy et la matrice de confusion, le modèle avec ses paramètres et ses variables, un résumé des données ainsi que la date et le commit de la version déployée.
+
 ---
 
 ## Démarrage rapide
@@ -90,6 +105,8 @@ train.csv → prétraitement → entraînement → évaluation → rapport → r
 | `report.py` | Génère la page HTML : date et hash du commit (`GITHUB_SHA` en CI, sinon `git rev-parse`), métriques, description du modèle et des données. |
 | `main.py` | Enchaîne les 4 étapes dans l'ordre. |
 
+Le schéma complet de l'architecture fonctionnelle et technique, avec la pipeline CI/CD, se trouve dans [`docs/architecture.md`](docs/architecture.md).
+
 **Pour modifier le modèle** (ajouter une variable, changer un hyperparamètre), on ne touche **qu'à `src/config.py`**.
 
 On évalue sur 20 % de `train.csv` parce que `test.csv` ne contient pas la colonne `Survived`.
@@ -108,6 +125,17 @@ uv run pytest                  # lance les tests
 Ruff ignore le dossier `notebooks/` (voir `pyproject.toml`) pour que le notebook de référence reste intact.
 
 Chaque module et chaque fonction doit avoir une **docstring** et des **annotations de type**.
+
+## Documentation
+
+- **Docstrings** : chaque module et chaque fonction est documenté selon la PEP 257. Une ligne de résumé, puis le rôle des paramètres (`Args`) et ce qui est renvoyé (`Returns`). On peut les lire depuis Python, par exemple :
+
+```bash
+uv run python -c "import src.data_preprocessing as m; help(m.preprocess)"
+```
+
+- **Architecture** : [`docs/architecture.md`](docs/architecture.md) contient les schémas de la pipeline data, des modules Python et de la CI/CD. Ils sont repris dans les slides de soutenance.
+- **README** : ce fichier, qui explique l'installation, l'utilisation et l'organisation de l'équipe.
 
 **Avant chaque commit** : `ruff check` et `ruff format --check` doivent passer, sinon la CI échouera.
 
@@ -148,7 +176,8 @@ Les tâches sont suivies dans le **Kanban** (onglet *Projects*) et les **issues*
 |---|---|---|
 | 1 | Structure du projet, modules, `main.py`, rapport HTML | ✅ Terminée (PR #1) |
 | 2 | Tests pytest | ✅ Terminée (13 tests réussis) |
-| 3-4 | Documentation, Kanban | ⬜ À faire |
+| 3 | Docstrings PEP 257, README, schéma d'architecture (`docs/`) | ✅ Terminée |
+| 4 | Branches, protection de `main`, Kanban | ⬜ À faire |
 | 5 | CI/CD GitHub Actions, déploiement sur GitHub Pages avec approbation | ⬜ À faire |
 
 ### Tests
@@ -161,8 +190,9 @@ Les tests unitaires sont organisés dans trois fichiers
 
 Pour exécuter les tests
 
-```bash```
-uv run python -m pytest -v
+```bash
+uv run pytest -v
+```
 
 La configuration de pytest dans `pyproject.toml` permet de détecter correctement le dossier `src`.
 
@@ -170,11 +200,13 @@ Dernière vérification sur `main` — 13 tests réussis avec `uv run pytest -v`
 
 ### Membres
 
-| Membre | Partie |
-|---|---|
-| Axel | Étape 1 |
-| Cham | Étape 2 |
-| Lydia | Étape 3 |
-| Enzo | Étape 4 |
-| Sony | Étape 5 |
-| Commun | Étape 6 et 7|
+| Membre | Partie | Contribution |
+|---|---|---|
+| Axel | Étape 1 | Refactorisation du notebook en modules (`src/`), configuration, `main.py` et rapport HTML |
+| Cham | Étape 2 | Tests pytest du prétraitement, de l'entraînement et de l'évaluation |
+| Lydia | Étape 3 | Documentation : docstrings, README et schéma d'architecture |
+| Enzo | Étape 4 | Organisation Git et GitHub : branches, protection de `main`, Kanban |
+| Sony | Étape 5 | Pipeline CI/CD GitHub Actions et publication sur GitHub Pages |
+| Commun | Étapes 6 et 7 | Slides et démo de la soutenance |
+
+**Rôles** : Code Master : *à compléter* · Data Master : *à compléter*

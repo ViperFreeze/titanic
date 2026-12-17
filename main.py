@@ -1,4 +1,7 @@
-"""Point d'entrée unique : exécute la pipeline Titanic de bout en bout."""
+"""Point d'entrée unique : exécute la pipeline Titanic de bout en bout.
+
+Utilisation : ``uv run python main.py``
+"""
 
 from src.config import FEATURES, MODEL_PARAMS, MODEL_PATH, REPORT_PATH, TRAIN_PATH
 from src.data_preprocessing import load_data, preprocess
@@ -8,7 +11,11 @@ from src.report import build_html, save_report
 
 
 def main() -> None:
-    """Enchaîne prétraitement, entraînement, évaluation et génération du rapport."""
+    """Enchaîne prétraitement, entraînement, évaluation et génération du rapport.
+
+    Le modèle est enregistré dans ``models/`` et le rapport dans
+    ``reports/index.html``.
+    """
     print("1/4 Prétraitement des données...")
     features, target, data_summary = preprocess(load_data(TRAIN_PATH))
 
