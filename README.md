@@ -164,6 +164,10 @@ Pour exécuter les tests
 ```bash```
 uv run python -m pytest -v
 
+La configuration de pytest dans `pyproject.toml` permet de détecter correctement le dossier `src`.
+
+Dernière vérification sur `main` — 13 tests réussis avec `uv run pytest -v`.
+
 ### Membres
 
 | Membre | Partie |
