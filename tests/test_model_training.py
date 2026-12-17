@@ -1,3 +1,5 @@
+"""Tests du module d'entraînement du modèle."""
+
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 

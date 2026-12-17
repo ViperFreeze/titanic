@@ -1,3 +1,5 @@
+"""Tests du module de prétraitement des données."""
+
 import pandas as pd
 import pytest
 
