@@ -69,7 +69,7 @@ titanic/
 │   └── report.py               # génération de reports/index.html
 ├── tests/                  # tests pytest (étape 2)
 ├── main.py                 # point d'entrée unique
-├── pyproject.toml          # dépendances et configuration de Ruff
+├── pyproject.toml          # dépendances, configuration de Ruff et pytest
 └── uv.lock                 # versions exactes des dépendances (versionné)
 ```
 
