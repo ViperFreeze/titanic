@@ -166,7 +166,9 @@ git push -u origin feature/<nom-de-la-tache>
 
 Le sujet exige que **chaque membre apparaisse dans l'historique Git** : chacun doit commiter son travail lui-même, depuis son compte.
 
-Les tâches sont suivies dans le **Kanban** (onglet *Projects*) et les **issues** du dépôt.
+Les tâches sont suivies dans le **[Kanban](https://github.com/users/ViperFreeze/projects/3)** et les **issues** du dépôt : une issue par tâche, assignée à son responsable et fermée par sa PR (`Closes #<numéro>`).
+
+Nommage des branches : `feature/...` pour une fonctionnalité, `fix/...` pour une correction.
 
 ---
 
@@ -177,7 +179,7 @@ Les tâches sont suivies dans le **Kanban** (onglet *Projects*) et les **issues*
 | 1 | Structure du projet, modules, `main.py`, rapport HTML | ✅ Terminée (PR #1) |
 | 2 | Tests pytest | ✅ Terminée (13 tests réussis) |
 | 3 | Docstrings PEP 257, README, schéma d'architecture (`docs/`) | ✅ Terminée |
-| 4 | Branches, protection de `main`, Kanban | ⬜ À faire |
+| 4 | Branches, protection de `main`, Kanban | 🔄 En cours (Kanban et issues en place) |
 | 5 | CI/CD GitHub Actions, déploiement sur GitHub Pages avec approbation | ⬜ À faire |
 
 ### Tests
